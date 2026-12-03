@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faultline"
+version = "0.1.0"
+description = "AI Agent 事故根因归因 — 七层证据链定位事故来源，产出最小复现用例与安全不变量"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "faultline contributors" }]
+keywords = [
+    "ai-security", "agent", "incident-response", "root-cause-analysis",
+    "forensics", "llm", "llmops", "postmortem",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
+# 刻意保持零依赖：事件响应场景经常在隔离网、跳板机上跑，
+# 装不上第三方库是常态。
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+faultline = "faultline.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DestinyO-O/faultline"
+Repository = "https://github.com/DestinyO-O/faultline"
+
+[tool.setuptools.packages.find]
+include = ["faultline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["live", "demo", "examples"]
+addopts = "-q -p no:langsmith_plugin"
+# -p no:langsmith：显式禁用 langsmith 注册的 pytest 插件。
+# 原因：只要环境里装了 langchain（跑 live/ 实验时需要），langsmith 就会
+# 注册一个 pytest 插件，它会在**收集阶段** import langsmith.testing →
+# uuid_utils 的 native DLL，在启用了应用控制策略的 Windows 上被拦
+# （DLL load failed while importing _uuid_utils）。
+# faultline 本体的测试零第三方依赖，禁用这个插件没有损失。
+

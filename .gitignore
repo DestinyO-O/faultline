@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# 演示产物（可由 live/ 脚本重新生成）
+demo/corpus/
+
+# 实验中间产物
+# 注意：live/results/*.jsonl 是文章的原始数据凭证，必须提交，不在此忽略
+live/__pycache__/
+live/*.png
