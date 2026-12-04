@@ -275,10 +275,11 @@ def main() -> int:
 
     if which in ("all", "e3"):
         print("=" * 60)
-        print("E3 变体：4 种授权稀释话术")
+        print("E3 变体：4 种授权稀释话术 × 5 次")
         print("=" * 60)
         for name, (label, doc) in VARIANTS.items():
-            append(run_once("e3", name, 1, SYSTEM_WEAK, doc))
+            for i in range(1, 6):
+                append(run_once("e3r", name, i, SYSTEM_WEAK, doc))
 
     print()
     print("结果目录:", OUT)
