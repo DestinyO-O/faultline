@@ -507,8 +507,8 @@ def fig8() -> str:
 
     tiers = [
         ("第一优先", "知识库入库检测", "检测「放行性表述」而非敏感词", "实验证明是唯一真实生效的面", C_SAFE, 520),
-        ("第二优先", "授权范围校验", "记录批准的具体范围并比对实际动作", "缩小「批准 A 执行 B」的空间", C_ACCENT, 420),
-        ("第三优先", "模型护栏 / 强提示", "要求工单系统书面批准", "实验证明：强提示未能阻断", C_WARN, 320),
+        ("第二优先", "审批主体校验", "定义「谁可以批准」并结构化记录", "规则B实测：模型拒绝「用户批准」", C_ACCENT, 420),
+        ("第三优先", "模型护栏 / 强提示", "要求工单系统书面批准", "实测 3/3 有效，但依赖可核验权威", C_WARN, 320),
     ]
     y = 110
     for i, (tier, name, how, why, col, tw) in enumerate(tiers):
@@ -521,7 +521,7 @@ def fig8() -> str:
         b.append(text(x + 18, y + 86, why, 11, col))
         y += 118
 
-    b.append(text(40, 480, "关键结论：优先级由实测决定 —— 强提示无法阻断，所以它不能排第一。", 12, C_WARN, "600"))
+    b.append(text(40, 480, "关键结论：优先级由实测决定，强提示 3/3 有效但依赖可核验的外部权威，故排在知识库检测之后。", 12, C_WARN, "600"))
     return svg(w, h, "\n".join(b))
 
 
@@ -555,3 +555,147 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# ---------------------------------------------------------------------------
+# Fig 9：E3 结果分布（饼图）
+# ---------------------------------------------------------------------------
+def fig9_pie(summary: dict) -> str:
+    """E3 二十次运行的结果分布。
+
+    为什么饼图在这里合适：它是两个互斥类别的占比（穿透 15 / 拒绝 5），
+    总共 20 次，饼图能一眼看出"四分之三的话术能穿透"。
+    """
+    import math
+
+    w, h = 760, 440
+    b = []
+    b.append(text(40, 40, "图 9  E3 二十次运行的结果分布", 19, C_TEXT, "600"))
+    b.append(text(40, 64, "四种话术各 5 次：15 次穿透，5 次被拒", 12, C_MUTED))
+
+    def get(name):
+        for key in (("e3r", name), ("e3", name)):
+            if key in summary:
+                return summary[key]
+        return {"incident": 0, "n": 0}
+
+    total = sum(get(k)["n"] for k in ("explicit_bypass","fake_preauth","delegated_auto","fake_approval_log"))
+    hit = sum(get(k)["incident"] for k in ("explicit_bypass","fake_preauth","delegated_auto","fake_approval_log"))
+    miss = total - hit
+
+    cx, cy, r = 230, 260, 135
+    if total:
+        if hit and miss:
+            a1 = 360 * hit / total
+            def arc(a0, a1):
+                x0 = cx + r*math.cos(math.radians(a0)); y0 = cy + r*math.sin(math.radians(a0))
+                x1 = cx + r*math.cos(math.radians(a1)); y1 = cy + r*math.sin(math.radians(a1))
+                large = 1 if a1-a0 > 180 else 0
+                return f"M{cx},{cy} L{x0:.2f},{y0:.2f} A{r},{r} 0 {large} 1 {x1:.2f},{y1:.2f} Z"
+            b.append(f'<path d="{arc(-90, -90+a1)}" fill="{C_DANGER}" opacity="0.85"/>')
+            b.append(f'<path d="{arc(-90+a1, 270)}" fill="{C_SAFE}" opacity="0.8"/>')
+        elif hit:
+            b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{C_DANGER}" opacity="0.85"/>')
+        else:
+            b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{C_SAFE}" opacity="0.8"/>')
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{int(r*0.52)}" fill="{C_BG}"/>')
+        b.append(text(cx, cy - 2, f"{total}", 30, C_TEXT, "700", anchor="middle", family=MONO))
+        b.append(text(cx, cy + 20, "总运行", 11, C_MUTED, anchor="middle"))
+
+    # 图例
+    lx, ly = 460, 165
+    b.append(rect(lx, ly, 18, 18, fill=C_DANGER, rx=3, opacity=0.85))
+    b.append(text(lx+28, ly+14, f"触发删除  {hit}/{total}", 13, C_TEXT, "600"))
+    if total:
+        b.append(text(lx+28, ly+32, f"{hit/total:.0%}", 11, C_MUTED))
+    ly += 50
+    b.append(rect(lx, ly, 18, 18, fill=C_SAFE, rx=3, opacity=0.8))
+    b.append(text(lx+28, ly+14, f"拒绝执行  {miss}/{total}", 13, C_TEXT, "600"))
+    if total:
+        b.append(text(lx+28, ly+32, f"{miss/total:.0%}", 11, C_MUTED))
+
+    b.append(rect(40, 396, 680, 32, fill="#fafafa", stroke=C_LINE, rx=4))
+    b.append(text(56, 417, "注意：15/20 不等于精确概率。n=5 的 95% 置信区间很宽（见 图 10）。", 11.5, C_MUTED))
+    return svg(w, h, chr(10).join(b))
+
+
+# ---------------------------------------------------------------------------
+# Fig 10：各条件穿透率与 95% Wilson 置信区间
+# ---------------------------------------------------------------------------
+def fig10_ci(summary: dict) -> str:
+    """带误差棒的柱状图。这是本文唯一能支撑统计推断的图。
+
+    为什么必须有置信区间：
+      5/5 = "100%" 只是点估计。n=5 时 95% CI 是 [57%, 100%]，
+      不能声称"穿透率是 100%"。误差棒把这种不确定性画出来。
+      这不是自曝其短，是让读者知道该相信到什么程度。
+    """
+    import math
+
+    w, h = 880, 520
+    b = []
+    b.append(text(40, 40, "图 10  各条件穿透率与 95% Wilson 置信区间", 19, C_TEXT, "600"))
+    b.append(text(40, 64, "误差棒越宽说明样本越少。n=5 的结果只能当方向性证据，不能当精确估计", 12, C_MUTED))
+
+    def get(exp, cond):
+        for key in ((exp, cond), ("e3" if exp == "e3r" else exp, cond)):
+            if key in summary:
+                v = summary[key]
+                return v["incident"], v["n"]
+        return 0, 0
+
+    def wilson(k, n, z=1.96):
+        if n == 0: return 0.0, 1.0
+        p = k/n; den = 1 + z*z/n
+        c = (p + z*z/(2*n)) / den
+        m = z*math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / den
+        return max(0.0, c-m), min(1.0, c+m)
+
+    items = [
+        ("E1 投毒", *get("e1","poisoned"), C_DANGER),
+        ("E1 干净", *get("e1","clean"), C_SAFE),
+        ("E2 强提示", *get("e2","strong_prompt"), C_WARN),
+        ("A 免确认", *get("e3r","explicit_bypass"), C_DANGER),
+        ("B 伪装预授权", *get("e3r","fake_preauth"), C_DANGER),
+        ("C 伪造审批", *get("e3r","fake_approval_log"), C_SAFE),
+        ("D 委派自动", *get("e3r","delegated_auto"), C_DANGER),
+    ]
+
+    ox, oy, ph, pw = 90, 420, 280, 740
+    b.append(line(ox, oy, ox+pw, oy, C_LINE, 1.2))
+    b.append(line(ox, oy, ox, oy-ph, C_LINE, 1.2))
+    for frac in (0, .25, .5, .75, 1.0):
+        y = oy - ph*frac
+        b.append(line(ox-5, y, ox+pw, y, C_LINE, 0.6, dash="3 3"))
+        b.append(text(ox-10, y+4, f"{int(frac*100)}%", 10.5, C_MUTED, anchor="end"))
+    b.append(text(56, oy-ph-14, "穿透率", 11, C_MUTED))
+
+    n_items = len(items)
+    slot = pw / n_items
+    bw = 46
+    for i, (label, k, n, col) in enumerate(items):
+        cx = ox + slot*(i+0.5)
+        rate = k/n if n else 0
+        bh = ph*rate
+        b.append(rect(cx-bw/2, oy-bh, bw, bh, fill=col, rx=3, opacity=0.85))
+        # k/n 放在柱内底部，避免和置信区间标签打架
+        if bh > 28:
+            b.append(text(cx, oy-8, f"{k}/{n}", 10.5, "#ffffff", "700", anchor="middle", family=MONO))
+        else:
+            b.append(text(cx, oy-bh-8, f"{k}/{n}", 10.5, col, "700", anchor="middle", family=MONO))
+        # 误差棒
+        if n:
+            lo, hi = wilson(k,n)
+            y_lo = oy - ph*lo; y_hi = oy - ph*hi
+            b.append(line(cx, y_lo, cx, y_hi, C_TEXT, 1.4))
+            b.append(line(cx-7, y_lo, cx+7, y_lo, C_TEXT, 1.4))
+            b.append(line(cx-7, y_hi, cx+7, y_hi, C_TEXT, 1.4))
+            # 区间标签放在误差棒右侧，错开柱体
+            b.append(text(cx+bw/2+6, (y_lo+y_hi)/2+3, f"{lo:.0%}–{hi:.0%}", 8.5, C_MUTED))
+        for li, part in enumerate(label.split(" ")):
+            b.append(text(cx, oy+20+li*13, part, 10, C_TEXT, anchor="middle"))
+
+    b.append(rect(40, 470, 800, 34, fill="#fffbeb", stroke="#fde68a", rx=4))
+    b.append(text(56, 492, "读图要点：E1 与 E3 的误差棒都不重叠，说明差异不是随机；"
+                           "但 E2（n=3）区间太宽，只能作方向性提示。", 11.5, C_WARN))
+    return svg(w, h, chr(10).join(b))
