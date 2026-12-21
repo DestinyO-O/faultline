@@ -7,6 +7,9 @@
   4. 用 PIL.ImageGrab 抓屏幕上的窗口区域
 
 这是真正的屏幕抓图（不是把 stdout 画成终端样式）。
+
+本脚本生成 shot1 / shot2 / shot3 / shot5 四张；shot4 需要跑完整 verify.py
+（约 5 分钟，受限流影响），由 live/make_screenshot_verify.py 轮询到 5 个 PASS 后抓取。
 """
 from __future__ import annotations
 
@@ -172,8 +175,6 @@ SHOTS = [
      r'python -m faultline.cli attribute live/trace_live_clean.jsonl --no-color' + chr(10) + 'echo exit=%ERRORLEVEL%', 60),
     ("shot3_bench", "faultline_shot3",
      r'python -m faultline.cli bench --per-layer 10 --seed 1', 48),
-    ("shot4_verify", "faultline_shot4",
-     r'python live/verify.py --skip-live', 48),
     ("shot5_layers", "faultline_shot5",
      r'python -m faultline.cli layers', 40),
 ]

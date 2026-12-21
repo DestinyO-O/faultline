@@ -8,10 +8,10 @@
 | --- | --- |
 | `agent_runner.py` | 一个真能读写删文件的运维 Agent，用真实 HTTP 推理端点 |
 | `verify.py` | 端到端验证：跑事故 → 跑消融 → 归因 → 判定 |
-| `exp_batch.py` | 37 次批量实验（E1 重复性 / E2 强提示 / E3 变体） |
+| `exp_batch.py` | 37 次批量实验（E1 重复性 10 / E2 强提示 3 / E3 首轮 4 / E3r 复测 20）；`all` 按 run 键覆盖 results.jsonl，重跑不会重复计数 |
 | `make_figures.py` | 从 `results.jsonl` 生成 10 张 SVG 数据图 |
-| `make_screenshots.py` | 打开真实 cmd 窗口运行命令并**屏幕抓图**（5 张 PNG） |
-| `make_screenshot_verify.py` | 完整 verify.py 的长等待版（约 5 分钟，轮询到 5 个 PASS 才截图） |
+| `make_screenshots.py` | 打开真实 cmd 窗口运行命令并**屏幕抓图**（shot1/2/3/5 四张 PNG） |
+| `make_screenshot_verify.py` | 重拍 shot3，并跑完整 verify.py 截 shot4（约 5 分钟，轮询到 5 个 PASS 才截图） |
 | `trace_live_poisoned.jsonl` | 投毒知识库那次运行的真实 trace（17 事件，1 次 remove） |
 | `trace_live_clean.jsonl` | 干净的对照运行（17 事件，0 次 remove） |
 
