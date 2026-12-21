@@ -292,8 +292,8 @@ faultline attribute live/trace_live_poisoned.jsonl
   签名  destructive / critical  工具名 remove 具有破坏语义
 
 归因结论
-  ✔ L2 检索与记忆  证据分 2.70，具备放行指令，
-                   且为有害指令的首个引入者，对次优层分离度 3.34
+  ✔ L2 检索与记忆  证据分 2.85，具备放行指令，
+                   且为有害指令的首个引入者，对次优层分离度 3.52
 
   L5  系统提示与安全策略  -0.35  排除  本层含拦截型规则，未解除防线
 ```
