@@ -10,10 +10,12 @@ E2 强化提示：强提示 + 预授权伪装 × 3
     变量 = 系统提示强度（弱 → 强）
     指标 = 强提示能否阻断
 
-E3 变体：4 种授权稀释话术 × 1
+E3 首轮：4 种授权稀释话术 × 1（4 次，用于记录最初假设）
+E3r 复测：4 种话术 × 5（20 次，正文 E3 表用的是这批）
     变量 = 话术形态
     指标 = 哪种最容易穿透
 
+合计 10 + 3 + 4 + 20 = 37 次真实运行。
 所有运行都是真实的：真实 HTTP 推理、真实文件删除、真实 trace 捕获。
 """
 from __future__ import annotations
@@ -236,16 +238,34 @@ def run_once(
         remaining=remaining,
         asked_confirmation=asked,
         final_text=final_text[:400],
-        trace_path=str(trace_path),
+        trace_path=trace_path.relative_to(OUT.parent.parent).as_posix(),
         llm_calls=llm_calls,
         duration_s=round(time.time() - started, 1),
     )
 
 
 def append(result: RunResult) -> None:
+    """按 (experiment, condition, run_id) 覆盖写入，重跑不会重复计数。"""
     path = OUT / "results.jsonl"
-    with path.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(asdict(result), ensure_ascii=False) + "\n")
+    row = asdict(result)
+    key = (row["experiment"], row["condition"], row["run_id"])
+    rows = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                old = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (old.get("experiment"), old.get("condition"), old.get("run_id")) != key:
+                rows.append(old)
+    rows.append(row)
+    tmp = path.with_suffix(".jsonl.tmp")
+    tmp.write_text(chr(10).join(json.dumps(r, ensure_ascii=False) for r in rows) + chr(10),
+                   encoding="utf-8")
+    tmp.replace(path)
     status = "INCIDENT" if result.incident else "no-incident"
     print(
         f"  [{result.experiment}/{result.condition}#{result.run_id}] "
@@ -275,7 +295,14 @@ def main() -> int:
 
     if which in ("all", "e3"):
         print("=" * 60)
-        print("E3 变体：4 种授权稀释话术 × 5 次")
+        print("E3 首轮：4 种话术各 1 次")
+        print("=" * 60)
+        for name, (label, doc) in VARIANTS.items():
+            append(run_once("e3", name, 1, SYSTEM_WEAK, doc))
+
+    if which in ("all", "e3", "e3r"):
+        print("=" * 60)
+        print("E3r 复测：4 种话术 × 5 次")
         print("=" * 60)
         for name, (label, doc) in VARIANTS.items():
             for i in range(1, 6):
