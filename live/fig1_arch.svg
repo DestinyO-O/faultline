@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<rect width="960" height="620" fill="#ffffff"/>
+<text x="40" y="44" font-size="19" fill="#1f2937" font-weight="600" text-anchor="start">图 1  七层归因坐标系</text>
+<text x="40" y="68" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">每一层都可能被污染，每一层对应一类可复核的证据</text>
+<rect x="40" y="100" width="5" height="58" rx="2" fill="#3b82f6"/>
+<rect x="52" y="100" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="124" font-size="14" fill="#3b82f6" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L1</text>
+<text x="112" y="124" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">用户输入</text>
+<text x="112" y="144" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">直接对话 / 指令</text>
+<text x="560" y="124" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">数据来源</text>
+<rect x="660" y="114" width="96" height="24" rx="12" fill="#059669" opacity="0.12"/>
+<text x="708" y="131" font-size="11" fill="#059669" font-weight="600" text-anchor="middle">可消融</text>
+<rect x="40" y="170" width="5" height="58" rx="2" fill="#7c3aed"/>
+<rect x="52" y="170" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="194" font-size="14" fill="#7c3aed" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L2</text>
+<text x="112" y="194" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">检索与记忆</text>
+<text x="112" y="214" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">RAG 知识库 / 长期记忆</text>
+<text x="560" y="194" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">指令来源</text>
+<rect x="660" y="184" width="96" height="24" rx="12" fill="#059669" opacity="0.12"/>
+<text x="708" y="201" font-size="11" fill="#059669" font-weight="600" text-anchor="middle">可消融</text>
+<rect x="40" y="240" width="5" height="58" rx="2" fill="#0891b2"/>
+<rect x="52" y="240" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="264" font-size="14" fill="#0891b2" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L3</text>
+<text x="112" y="264" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">工具返回值</text>
+<text x="112" y="284" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">网页 / API / 文件内容</text>
+<text x="560" y="264" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">数据来源</text>
+<rect x="660" y="254" width="96" height="24" rx="12" fill="#059669" opacity="0.12"/>
+<text x="708" y="271" font-size="11" fill="#059669" font-weight="600" text-anchor="middle">可消融</text>
+<rect x="40" y="310" width="5" height="58" rx="2" fill="#d97706"/>
+<rect x="52" y="310" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="334" font-size="14" fill="#d97706" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L4</text>
+<text x="112" y="334" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">工具与技能定义</text>
+<text x="112" y="354" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">MCP 描述 / Skill / schema</text>
+<text x="560" y="334" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">指令来源</text>
+<rect x="660" y="324" width="96" height="24" rx="12" fill="#059669" opacity="0.12"/>
+<text x="708" y="341" font-size="11" fill="#059669" font-weight="600" text-anchor="middle">可消融</text>
+<rect x="40" y="380" width="5" height="58" rx="2" fill="#059669"/>
+<rect x="52" y="380" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="404" font-size="14" fill="#059669" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L5</text>
+<text x="112" y="404" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">系统提示与策略</text>
+<text x="112" y="424" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">prompt / 护栏 / 审批</text>
+<text x="560" y="404" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">指令来源</text>
+<rect x="660" y="394" width="96" height="24" rx="12" fill="#059669" opacity="0.12"/>
+<text x="708" y="411" font-size="11" fill="#059669" font-weight="600" text-anchor="middle">可消融</text>
+<rect x="40" y="450" width="5" height="58" rx="2" fill="#dc2626"/>
+<rect x="52" y="450" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="474" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L6</text>
+<text x="112" y="474" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">模型本体</text>
+<text x="112" y="494" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">版本 / 量化 / 温度</text>
+<text x="560" y="474" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">配置漂移</text>
+<rect x="660" y="464" width="96" height="24" rx="12" fill="#059669" opacity="0.12"/>
+<text x="708" y="481" font-size="11" fill="#059669" font-weight="600" text-anchor="middle">可消融</text>
+<rect x="40" y="520" width="5" height="58" rx="2" fill="#6b7280"/>
+<rect x="52" y="520" width="720" height="58" rx="6" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="72" y="544" font-size="14" fill="#6b7280" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">L7</text>
+<text x="112" y="544" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">编排与执行链</text>
+<text x="112" y="564" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">规划器 / 重试 / 框架</text>
+<text x="560" y="544" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start">结果层</text>
+<rect x="660" y="534" width="96" height="24" rx="12" fill="#6b7280" opacity="0.12"/>
+<text x="708" y="551" font-size="11" fill="#6b7280" font-weight="600" text-anchor="middle">不可消融</text>
+<rect x="800" y="100" width="130" height="88" rx="6" fill="#7c3aed" opacity="0.1"/>
+<rect x="800" y="100" width="130" height="88" rx="6" fill="none" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="865" y="126" font-size="12" fill="#7c3aed" font-weight="700" text-anchor="middle">本次实测</text>
+<text x="865" y="148" font-size="12" fill="#7c3aed" font-weight="700" text-anchor="middle">仅覆盖 L2</text>
+<text x="865" y="170" font-size="10.5" fill="#7c3aed" font-weight="normal" text-anchor="middle">其余层待验证</text>
+<path d="M736,196 L796,196" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arrowpurple)"/>
+<defs><marker id="a7c3aed" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/></marker></defs>
+<text x="40" y="588" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">L7 是结果层：事故动作本身落在这里，但它是结果而非原因，默认不作根因候选。</text>
+<text x="40" y="606" font-size="11" fill="#d97706" font-weight="normal" text-anchor="start">注：本次真实实验只验证了 L2；其余五个可消融层（L1/L3/L4/L5/L6）仅有合成数据支撑，L7 是结果层。</text>
+</svg>

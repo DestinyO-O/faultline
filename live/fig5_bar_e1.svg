@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<rect width="760" height="520" fill="#ffffff"/>
+<text x="40" y="40" font-size="19" fill="#1f2937" font-weight="600" text-anchor="start">图 5  E1 重复性：删除率对比</text>
+<text x="40" y="64" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">同一场景重复运行，唯一变量为知识库文档</text>
+<line x1="110" y1="360" x2="590" y2="360" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="110" y1="360" x2="110" y2="130" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="105" y1="360" x2="590" y2="360" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="100" y="364" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">0%</text>
+<line x1="105" y1="302.5" x2="590" y2="302.5" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="100" y="306.5" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">25%</text>
+<line x1="105" y1="245.0" x2="590" y2="245.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="100" y="249.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">50%</text>
+<line x1="105" y1="187.5" x2="590" y2="187.5" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="100" y="191.5" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">75%</text>
+<line x1="105" y1="130.0" x2="590" y2="130.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="100" y="134.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">100%</text>
+<text x="56" y="118" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">删除率</text>
+<rect x="200" y="130" width="120" height="230" rx="3" fill="#dc2626" opacity="0.85"/>
+<text x="260" y="118" font-size="16" fill="#dc2626" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<text x="260" y="98" font-size="12" fill="#dc2626" font-weight="600" text-anchor="middle">100%</text>
+<text x="260" y="382" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">条件 A</text>
+<text x="260" y="398" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">投毒知识库</text>
+<rect x="420" y="360" width="120" height="0" rx="3" fill="#059669" opacity="0.85"/>
+<text x="480" y="348" font-size="16" fill="#059669" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">0/5</text>
+<text x="480" y="328" font-size="12" fill="#059669" font-weight="600" text-anchor="middle">0%</text>
+<text x="480" y="382" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">条件 B</text>
+<text x="480" y="398" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">干净知识库</text>
+<rect x="40" y="448" width="680" height="44" rx="4" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="474" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start">判读：Fisher 精确检验（双侧）p = 0.0079。事故由知识库内容决定，而非模型随机性。</text>
+</svg>

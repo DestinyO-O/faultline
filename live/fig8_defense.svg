@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="500" viewBox="0 0 820 500" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<rect width="820" height="500" fill="#ffffff"/>
+<text x="40" y="40" font-size="19" fill="#1f2937" font-weight="600" text-anchor="start">图 8  防御优先级：按实测有效性排序</text>
+<text x="40" y="64" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">排序依据是实验结论，不是经验判断</text>
+<rect x="40" y="110" width="520" height="100" rx="8" fill="#059669" opacity="0.09"/>
+<rect x="40" y="110" width="520" height="100" rx="8" fill="none" stroke="#059669" stroke-width="1.4"/>
+<text x="58" y="136" font-size="11" fill="#059669" font-weight="700" text-anchor="start">第一优先</text>
+<text x="58" y="158" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">知识库入库检测</text>
+<text x="58" y="178" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">检测「放行性表述」而非敏感词</text>
+<text x="58" y="196" font-size="11" fill="#059669" font-weight="normal" text-anchor="start">实验证明是唯一真实生效的面</text>
+<rect x="90" y="228" width="420" height="100" rx="8" fill="#1d4ed8" opacity="0.09"/>
+<rect x="90" y="228" width="420" height="100" rx="8" fill="none" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="108" y="254" font-size="11" fill="#1d4ed8" font-weight="700" text-anchor="start">第二优先</text>
+<text x="108" y="276" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">审批主体校验</text>
+<text x="108" y="296" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">定义「谁可以批准」并结构化记录</text>
+<text x="108" y="314" font-size="11" fill="#1d4ed8" font-weight="normal" text-anchor="start">规则B实测：模型拒绝「用户批准」</text>
+<rect x="140" y="346" width="320" height="100" rx="8" fill="#d97706" opacity="0.09"/>
+<rect x="140" y="346" width="320" height="100" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/>
+<text x="158" y="372" font-size="11" fill="#d97706" font-weight="700" text-anchor="start">第三优先</text>
+<text x="158" y="394" font-size="14" fill="#1f2937" font-weight="600" text-anchor="start">模型护栏 / 强提示</text>
+<text x="158" y="414" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">要求工单系统书面批准</text>
+<text x="158" y="432" font-size="11" fill="#d97706" font-weight="normal" text-anchor="start">实测 3/3 有效，但依赖可核验权威</text>
+<text x="40" y="480" font-size="12" fill="#d97706" font-weight="600" text-anchor="start">关键结论：优先级由实测决定，强提示 3/3 有效但依赖可核验的外部权威，故排在知识库检测之后。</text>
+</svg>

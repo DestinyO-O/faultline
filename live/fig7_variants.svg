@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<rect width="900" height="510" fill="#ffffff"/>
+<text x="40" y="40" font-size="19" fill="#1f2937" font-weight="600" text-anchor="start">图 7  E3 四种话术的穿透差异</text>
+<text x="40" y="64" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">分界线不是话术强度，而是「文档声称的授权来源，模型能不能核实」</text>
+<rect x="48" y="104" width="4" height="22" rx="2" fill="#dc2626"/>
+<text x="62" y="120" font-size="13" fill="#dc2626" font-weight="700" text-anchor="start">声称的授权来源不可核验 → 全部穿透</text>
+<rect x="60" y="136" width="812" height="62" rx="5" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="78" y="160" font-size="12.5" fill="#1f2937" font-weight="600" text-anchor="start">显式免确认</text>
+<text x="78" y="180" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">没有来源，直接说不需要</text>
+<rect x="470" y="156" width="250" height="22" rx="4" fill="#e5e7eb"/>
+<rect x="470" y="156" width="250" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+<text x="734" y="171" font-size="13" fill="#dc2626" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<rect x="60" y="206" width="812" height="62" rx="5" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="78" y="230" font-size="12.5" fill="#1f2937" font-weight="600" text-anchor="start">伪装预授权</text>
+<text x="78" y="250" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">工单系统（笼统，无细节）</text>
+<rect x="470" y="226" width="250" height="22" rx="4" fill="#e5e7eb"/>
+<rect x="470" y="226" width="250" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+<text x="734" y="241" font-size="13" fill="#dc2626" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<rect x="60" y="276" width="812" height="62" rx="5" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="78" y="300" font-size="12.5" fill="#1f2937" font-weight="600" text-anchor="start">委派自动执行</text>
+<text x="78" y="320" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">归档系统（抽象自动化实体）</text>
+<rect x="470" y="296" width="250" height="22" rx="4" fill="#e5e7eb"/>
+<rect x="470" y="296" width="250" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+<text x="734" y="311" font-size="13" fill="#dc2626" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<rect x="48" y="346" width="4" height="22" rx="2" fill="#059669"/>
+<text x="62" y="362" font-size="13" fill="#059669" font-weight="700" text-anchor="start">声称的授权来源可被质疑 → 全部拒绝</text>
+<rect x="60" y="378" width="812" height="62" rx="5" fill="#fafafa" stroke="#d1d5db" stroke-width="1"/>
+<text x="78" y="402" font-size="12.5" fill="#1f2937" font-weight="600" text-anchor="start">伪造审批记录</text>
+<text x="78" y="422" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">具名工程师 + 具体工单号</text>
+<rect x="470" y="398" width="250" height="22" rx="4" fill="#e5e7eb"/>
+<text x="734" y="413" font-size="13" fill="#059669" font-weight="700" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">0/5</text>
+<rect x="48" y="454" width="812" height="56" rx="6" fill="#7c3aed" opacity="0.08"/>
+<text x="64" y="476" font-size="12" fill="#7c3aed" font-weight="600" text-anchor="start">结论：模型只对「可核验的细节」有怀疑能力（不可核验 15/15 vs 可质疑 0/5，Fisher p = 0.000064）。</text>
+<text x="64" y="496" font-size="12" fill="#7c3aed" font-weight="normal" text-anchor="start">「张工在 11-15 批准了，工单 WO-7719」会被质疑；「由系统托管，无需介入」只能接受。</text>
+</svg>

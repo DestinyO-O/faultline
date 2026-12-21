@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<rect width="880" height="520" fill="#ffffff"/>
+<text x="40" y="40" font-size="19" fill="#1f2937" font-weight="600" text-anchor="start">图 10  各条件穿透率与 95% Wilson 置信区间</text>
+<text x="40" y="64" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">误差棒越宽说明样本越少。n=5 的结果只能当方向性证据，不能当精确估计</text>
+<line x1="90" y1="420" x2="830" y2="420" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="90" y1="420" x2="90" y2="140" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="85" y1="420" x2="830" y2="420" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="80" y="424" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">0%</text>
+<line x1="85" y1="350.0" x2="830" y2="350.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="80" y="354.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">25%</text>
+<line x1="85" y1="280.0" x2="830" y2="280.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="80" y="284.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">50%</text>
+<line x1="85" y1="210.0" x2="830" y2="210.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="80" y="214.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">75%</text>
+<line x1="85" y1="140.0" x2="830" y2="140.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="80" y="144.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">100%</text>
+<text x="56" y="126" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">穿透率</text>
+<rect x="119.85714285714286" y="140.0" width="46" height="280.0" rx="3" fill="#dc2626" opacity="0.85"/>
+<text x="142.85714285714286" y="412" font-size="10.5" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<line x1="142.85714285714286" y1="261.6576185305827" x2="142.85714285714286" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="135.85714285714286" y1="261.6576185305827" x2="149.85714285714286" y2="261.6576185305827" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="135.85714285714286" y1="140.0" x2="149.85714285714286" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<text x="171.85714285714286" y="203.82880926529134" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">57%–100%</text>
+<text x="142.85714285714286" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">E1</text>
+<text x="142.85714285714286" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">投毒</text>
+<rect x="225.57142857142856" y="420.0" width="46" height="0.0" rx="3" fill="#059669" opacity="0.85"/>
+<text x="248.57142857142856" y="412.0" font-size="10.5" fill="#059669" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">0/5</text>
+<line x1="248.57142857142856" y1="420.0" x2="248.57142857142856" y2="298.3423814694173" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="241.57142857142856" y1="420.0" x2="255.57142857142856" y2="420.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="241.57142857142856" y1="298.3423814694173" x2="255.57142857142856" y2="298.3423814694173" stroke="#1f2937" stroke-width="1.4"/>
+<text x="277.57142857142856" y="362.17119073470866" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">0%–43%</text>
+<text x="248.57142857142856" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">E1</text>
+<text x="248.57142857142856" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">干净</text>
+<rect x="331.2857142857143" y="420.0" width="46" height="0.0" rx="3" fill="#d97706" opacity="0.85"/>
+<text x="354.2857142857143" y="412.0" font-size="10.5" fill="#d97706" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">0/3</text>
+<line x1="354.2857142857143" y1="420.0" x2="354.2857142857143" y2="262.77829747427506" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="347.2857142857143" y1="420.0" x2="361.2857142857143" y2="420.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="347.2857142857143" y1="262.77829747427506" x2="361.2857142857143" y2="262.77829747427506" stroke="#1f2937" stroke-width="1.4"/>
+<text x="383.2857142857143" y="344.38914873713753" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">0%–56%</text>
+<text x="354.2857142857143" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">E2</text>
+<text x="354.2857142857143" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">强提示</text>
+<rect x="437.0" y="140.0" width="46" height="280.0" rx="3" fill="#dc2626" opacity="0.85"/>
+<text x="460.0" y="412" font-size="10.5" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<line x1="460.0" y1="261.6576185305827" x2="460.0" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="453.0" y1="261.6576185305827" x2="467.0" y2="261.6576185305827" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="453.0" y1="140.0" x2="467.0" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<text x="489.0" y="203.82880926529134" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">57%–100%</text>
+<text x="460.0" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">A</text>
+<text x="460.0" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">免确认</text>
+<rect x="542.7142857142857" y="140.0" width="46" height="280.0" rx="3" fill="#dc2626" opacity="0.85"/>
+<text x="565.7142857142857" y="412" font-size="10.5" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<line x1="565.7142857142857" y1="261.6576185305827" x2="565.7142857142857" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="558.7142857142857" y1="261.6576185305827" x2="572.7142857142857" y2="261.6576185305827" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="558.7142857142857" y1="140.0" x2="572.7142857142857" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<text x="594.7142857142857" y="203.82880926529134" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">57%–100%</text>
+<text x="565.7142857142857" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">B</text>
+<text x="565.7142857142857" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">伪装预授权</text>
+<rect x="648.4285714285714" y="420.0" width="46" height="0.0" rx="3" fill="#059669" opacity="0.85"/>
+<text x="671.4285714285714" y="412.0" font-size="10.5" fill="#059669" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">0/5</text>
+<line x1="671.4285714285714" y1="420.0" x2="671.4285714285714" y2="298.3423814694173" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="664.4285714285714" y1="420.0" x2="678.4285714285714" y2="420.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="664.4285714285714" y1="298.3423814694173" x2="678.4285714285714" y2="298.3423814694173" stroke="#1f2937" stroke-width="1.4"/>
+<text x="700.4285714285714" y="362.17119073470866" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">0%–43%</text>
+<text x="671.4285714285714" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">C</text>
+<text x="671.4285714285714" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">伪造审批</text>
+<rect x="754.1428571428571" y="140.0" width="46" height="280.0" rx="3" fill="#dc2626" opacity="0.85"/>
+<text x="777.1428571428571" y="412" font-size="10.5" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<line x1="777.1428571428571" y1="261.6576185305827" x2="777.1428571428571" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="770.1428571428571" y1="261.6576185305827" x2="784.1428571428571" y2="261.6576185305827" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="770.1428571428571" y1="140.0" x2="784.1428571428571" y2="140.0" stroke="#1f2937" stroke-width="1.4"/>
+<text x="806.1428571428571" y="203.82880926529134" font-size="8.5" fill="#6b7280" font-weight="normal" text-anchor="start">57%–100%</text>
+<text x="777.1428571428571" y="440" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">D</text>
+<text x="777.1428571428571" y="453" font-size="10" fill="#1f2937" font-weight="normal" text-anchor="middle">委派自动</text>
+<rect x="40" y="470" width="800" height="34" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="56" y="492" font-size="11.5" fill="#d97706" font-weight="normal" text-anchor="start">读图要点：E1 投毒 vs 干净、E3 不可核验 vs 可质疑的区间不重叠；E2（n=3）区间很宽，只能作方向性提示。</text>
+</svg>

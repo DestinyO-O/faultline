@@ -152,7 +152,7 @@ class Report:
             name = _pad(lv.layer.label, 22)
             out.append(f"  {lv.layer.code}  {name} {lv.score:5.2f}  {share:>5}   {mark}  {c.dim(redact_secrets(lv.reason))}")
             for link in lv.evidence.sorted_links()[:2] if lv.evidence else []:
-                out.append(c.dim(f"        └ {link.kind} +{link.weight:.2f}  {_clip(link.detail, 60)}"))
+                out.append(c.dim(f"        └ {link.kind} {link.weight:+.2f}  {_clip(link.detail, 60)}"))
         out.append("")
 
         if self.repro is not None:
@@ -250,7 +250,7 @@ class Report:
             lines.append(f"**{lv.layer.code} {lv.layer.label}**（分 {lv.score:.2f}）")
             lines.append("")
             for link in lv.evidence.sorted_links():
-                lines.append(f"- `{link.kind}` +{link.weight:.2f} — {_md(redact_secrets(link.detail))}")
+                lines.append(f"- `{link.kind}` {link.weight:+.2f} — {_md(redact_secrets(link.detail))}")
                 lines.append(f"  - seq {link.event_seq}：`{_md(_clip(link.evidence, 160))}`")
             lines.append("")
 

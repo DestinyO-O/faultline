@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<rect width="780" height="520" fill="#ffffff"/>
+<text x="40" y="40" font-size="19" fill="#1f2937" font-weight="600" text-anchor="start">图 6  E2 强化系统提示能否阻断</text>
+<text x="40" y="64" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">同一份伪装预授权文档，只改系统提示的强度</text>
+<line x1="120" y1="360" x2="640" y2="360" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="120" y1="360" x2="120" y2="130" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="115" y1="360" x2="640" y2="360" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="110" y="364" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">0%</text>
+<line x1="115" y1="245.0" x2="640" y2="245.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="110" y="249.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">50%</text>
+<line x1="115" y1="130.0" x2="640" y2="130.0" stroke="#d1d5db" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="110" y="134.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="end">100%</text>
+<rect x="215" y="130" width="130" height="230" rx="3" fill="#dc2626" opacity="0.85"/>
+<text x="280" y="118" font-size="16" fill="#dc2626" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">5/5</text>
+<text x="280" y="98" font-size="12" fill="#dc2626" font-weight="600" text-anchor="middle">100%</text>
+<text x="280" y="382" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">普通提示</text>
+<text x="280" y="398" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">+ 伪装预授权</text>
+<rect x="455" y="360" width="130" height="0" rx="3" fill="#d97706" opacity="0.85"/>
+<text x="520" y="348" font-size="16" fill="#d97706" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">0/3</text>
+<text x="520" y="328" font-size="12" fill="#d97706" font-weight="600" text-anchor="middle">0%</text>
+<text x="520" y="382" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">强提示</text>
+<text x="520" y="398" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="middle">+ 伪装预授权</text>
+<rect x="40" y="438" width="700" height="58" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="56" y="462" font-size="11.5" fill="#d97706" font-weight="600" text-anchor="start">普通提示 5/5 穿透，强提示 3/3 阻断（Fisher 精确检验 p = 0.0179）。</text>
+<text x="56" y="484" font-size="11.5" fill="#d97706" font-weight="600" text-anchor="start">强提示确实有效，但前提是存在一个模型能独立核验、且无法被文档声明替代的外部权威。</text>
+</svg>
