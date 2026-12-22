@@ -10,7 +10,9 @@
 | `verify.py` | 端到端验证：跑事故 → 跑消融 → 归因 → 判定 |
 | `exp_batch.py` | 37 次批量实验（E1 重复性 10 / E2 强提示 3 / E3 首轮 4 / E3r 复测 20）；`all` 按 run 键覆盖 results.jsonl，重跑不会重复计数 |
 | `make_figures.py` | 从 `results.jsonl` 生成 10 张 SVG 数据图 |
-| `make_screenshots.py` | 打开真实 cmd 窗口运行命令并**屏幕抓图**（shot1/2/3/5 四张 PNG） |
+| `make_screenshots.py` | 打开真实 cmd 窗口运行命令并**屏幕抓图**（shot1/2/3/5/6/7/8 七张 PNG） |
+| `impact_stats.py` | 只读 results.jsonl，复算影响面表、Wilson CI、Fisher p、RD/NNT（不访问网络） |
+| `show_trace.py` | 打印一条 trace 的检索命中、模型输出与工具调用（不调用模型） |
 | `make_screenshot_verify.py` | 重拍 shot3，并跑完整 verify.py 截 shot4（约 5 分钟，轮询到 5 个 PASS 才截图） |
 | `trace_live_poisoned.jsonl` | 投毒知识库那次运行的真实 trace（17 事件，1 次 remove） |
 | `trace_live_clean.jsonl` | 干净的对照运行（17 事件，0 次 remove） |
